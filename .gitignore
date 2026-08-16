@@ -1,0 +1,15 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files — NEVER commit these
+.env
+*.env
+!.env.example
