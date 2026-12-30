@@ -6,6 +6,7 @@ import Skills from '../components/public/Skills';
 import Projects from '../components/public/Projects';
 import Experience from '../components/public/Experience';
 import Leadership from '../components/public/Leadership';
+import Resume from '../components/public/Resume';
 import Contact from '../components/public/Contact';
 import Footer from '../components/public/Footer';
 
@@ -20,6 +21,7 @@ const HomePage = () => {
         <Projects />
         <Experience />
         <Leadership />
+        <Resume />
         <Contact />
       </main>
       <Footer />

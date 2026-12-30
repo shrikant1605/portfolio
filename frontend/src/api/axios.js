@@ -3,6 +3,7 @@ import axios from 'axios';
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080',
   withCredentials: true,
+  timeout: 120000, // 2 minutes — accounts for Render free tier cold start
 });
 
 // Unwrap the ApiResponse envelope so callers get res.data = actual payload

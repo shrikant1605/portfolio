@@ -2,22 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Dark theme (default) ── */
+:root,
+html.dark {
+  --color-background: #0a0a0f;
+  --color-surface:    #111118;
+  --color-elevated:   #1a1a24;
+  --color-border:     #2a2a3a;
+  --color-primary:    #e8e8f0;
+  --color-muted:      #8888a8;
+}
+
+/* ── Light theme ── */
+html.light {
+  --color-background: #f4f4f8;
+  --color-surface:    #ffffff;
+  --color-elevated:   #eaeaf0;
+  --color-border:     #d0d0e0;
+  --color-primary:    #0f0f1a;
+  --color-muted:      #6666880;
+}
+
+/* override muted for light — Tailwind purges 7-digit hex, use full */
+html.light {
+  --color-muted: #555570;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-primary font-sans antialiased selection:bg-accent selection:text-background;
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    @apply font-sans antialiased;
+    selection-color: #0a0a0f;
+    --tw-prose-body: var(--color-primary);
+  }
+  ::selection {
+    background-color: #00d4aa;
+    color: #0a0a0f;
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+/* ── Transition all theme changes smoothly ── */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
 }
-::-webkit-scrollbar-track {
-  @apply bg-background;
-}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-background); }
 ::-webkit-scrollbar-thumb {
-  @apply bg-border rounded-full hover:bg-muted;
+  background: var(--color-border);
+  border-radius: 9999px;
 }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }

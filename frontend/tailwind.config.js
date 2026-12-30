@@ -4,19 +4,20 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#0a0a0f',
-        surface: '#111118',
-        elevated: '#1a1a24',
-        border: '#2a2a3a',
+        background: 'var(--color-background)',
+        surface: 'var(--color-surface)',
+        elevated: 'var(--color-elevated)',
+        border: 'var(--color-border)',
         accent: {
           DEFAULT: '#00d4aa',
           dim: '#00d4aa20',
         },
-        primary: '#e8e8f0',
-        muted: '#8888a8',
+        primary: 'var(--color-primary)',
+        muted: 'var(--color-muted)',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

@@ -49,3 +49,12 @@ export const adminSkillsApi = {
   update: (id, data) => api.put(`/api/admin/skills/${id}`, data),
   delete: (id) => api.delete(`/api/admin/skills/${id}`)
 };
+
+export const adminAnalyticsApi = {
+  getVisitors: () => api.get('/api/admin/analytics/visitors')
+};
+
+export const adminSettingsApi = {
+  getResumeUrl: () => api.get('/api/admin/settings/resume-url'),
+  updateResumeUrl: (url) => api.put('/api/admin/settings/resume-url', { url })
+};

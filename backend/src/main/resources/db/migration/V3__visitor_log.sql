@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS visitor_logs (
+    id BIGSERIAL PRIMARY KEY,
+    visited_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    path VARCHAR(255),
+    user_agent VARCHAR(500)
+);
